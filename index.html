@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b2b">
+  <meta name="description" content="Emma's monthly Coles shopping companion">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Basket</title>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <img src="logo.svg" alt="" class="splash-logo">
+    <div class="brand">basket<span>.</span></div>
+    <div class="splash-sub">Your monthly shop, made simple.</div>
+  </div>
+
+  <main id="app" class="hidden">
+    <section id="loginView" class="login-wrap hidden">
+      <div class="login-card">
+        <img src="logo.svg" class="login-logo" alt="Basket logo">
+        <div class="brand dark">basket<span>.</span></div>
+        <p class="muted">Sign in to your shopping space.</p>
+        <form id="loginForm">
+          <label>Email address<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+          <button class="primary full" type="submit">Sign in</button>
+        </form>
+        <p id="authMessage" class="message"></p>
+        <p class="tiny">Your account is protected by Supabase authentication. Do not use a shared or easily guessed password.</p>
+      </div>
+    </section>
+
+    <section id="mainView" class="hidden">
+      <header class="topbar">
+        <div class="brand dark">basket<span>.</span></div>
+        <button id="signOut" class="icon-button" aria-label="Sign out">↗</button>
+      </header>
+      <div class="hello">
+        <div class="eyebrow">MONTHLY SHOPPING</div>
+        <h1>Hello, Emma.</h1>
+        <p class="muted">Everything for your next Coles shop, in one place.</p>
+      </div>
+
+      <section class="summary-card">
+        <div>
+          <div class="summary-label">YOUR BASKET</div>
+          <div id="basketCount" class="summary-count">0 items</div>
+          <div id="basketTotal" class="summary-total">Total not available yet</div>
+        </div>
+        <div class="basket-mark">▤</div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="searchPanel">Find products</button>
+        <button class="tab" data-tab="basketPanel">My basket <span id="tabCount">0</span></button>
+        <button class="tab" data-tab="historyPanel">Saved lists</button>
+      </nav>
+
+      <section id="searchPanel" class="panel">
+        <h2>Find Coles products</h2>
+        <p class="muted small">Search by product, brand or category. Live results require a connected, authorised catalogue provider.</p>
+        <form id="searchForm" class="search-row">
+          <input id="searchInput" type="search" placeholder="Try “Bega cheese” or “dishwashing liquid”" aria-label="Search products">
+          <button class="primary" type="submit">Search</button>
+        </form>
+        <div id="catalogueStatus" class="notice">Catalogue connection not configured. Add an approved catalogue API endpoint in the setup guide to display verified Coles products and prices.</div>
+        <div id="results" class="product-list"></div>
+      </section>
+
+      <section id="basketPanel" class="panel hidden">
+        <div class="section-head"><h2>Your basket</h2><button id="clearBasket" class="text-button">Clear</button></div>
+        <div id="basketItems"></div>
+        <div class="total-line"><span>Estimated total</span><strong id="basketTotal2">—</strong></div>
+        <p class="tiny muted">Prices are only shown when returned by the connected catalogue. Final prices, substitutions, delivery fees and availability are confirmed by Coles.</p>
+        <button id="saveList" class="primary full">Save this shopping list</button>
+        <button id="colesCheckout" class="secondary full">Continue to Coles website ↗</button>
+        <p class="tiny muted">This opens Coles. It does not transfer the basket or place an order automatically.</p>
+      </section>
+
+      <section id="historyPanel" class="panel hidden">
+        <h2>Saved shopping lists</h2>
+        <p class="muted small">Lists are stored in this browser in this starter version. Cloud synchronisation needs the database setup described in the guide.</p>
+        <div id="savedLists"></div>
+      </section>
+
+      <footer>Made for simpler monthly shopping.</footer>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
